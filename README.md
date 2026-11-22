@@ -4,7 +4,7 @@
 
 guruCool turns dense documents into something you can talk to. Drop in a report, a handbook or a set of notes, and get plain-language answers that point to the exact page they came from, or a short narrated video that walks you through the whole thing.
 
-**Try it:** [tanishhhk.github.io/guruCool](https://tanishhhk.github.io/guruCool/)
+**Try it:** [gurucool-01.vercel.app](https://gurucool-01.vercel.app) (also on GitHub Pages: [tanishhhk.github.io/guruCool](https://tanishhhk.github.io/guruCool/))
 
 ## What you can do
 
@@ -50,7 +50,7 @@ Video stories follow the same path: the model writes a scene-by-scene script fro
 | Answers | Ollama, OpenRouter, Groq or Gemini, in a fallback chain |
 | Video | Pillow, edge-tts, ffmpeg |
 | Sign-in | JWT, bcrypt, email codes through Brevo, Google through Firebase |
-| Hosting | Render (API and Postgres), GitHub Pages (web app) |
+| Hosting | Render (API and Postgres), Vercel (web app), with a second copy on GitHub Pages |
 | Quality | pytest, Hypothesis, Vitest, ESLint, Ruff, pip-audit, Gitleaks |
 
 ## Run it locally
@@ -114,7 +114,8 @@ The image runs as a non-root user and ships with the embedding model.
 guruCool runs entirely on free plans.
 
 - **API:** [Deploy to Render](https://render.com/deploy?repo=https://github.com/tanishhhk/guruCool) from the Blueprint in `render.yaml`. Paste your provider keys when asked; Render generates `SECRET_KEY` and connects the database. Pushes to `main` redeploy.
-- **Web app:** run `python scripts/go_live.py https://<service>.onrender.com`. It checks the API, points the web app at it and publishes to GitHub Pages. Pushes to `main` republish.
+- **Web app (Vercel, primary):** import the repo into Vercel for the web app in `frontend/`, and set `VITE_API_URL` to the API address. Pushes to `main` redeploy. Add the Vercel address to `CORS_ORIGINS` on the API.
+- **Web app (GitHub Pages, second copy):** run `python scripts/go_live.py https://<service>.onrender.com`. It checks the API, points the web app at it and publishes to GitHub Pages. Pushes to `main` republish.
 
 **Email codes.** Set `EMAIL_PROVIDER=brevo`, `BREVO_API_KEY` and `EMAIL_FROM_ADDRESS` to verify new accounts and reset passwords with 6-digit codes sent through a free [Brevo](https://www.brevo.com) account.
 
